@@ -1,0 +1,14 @@
+---create venv---
+WINDOWS: py/python -m venv venv 
+
+
+---activate venv---
+WINDOWS: venv\Scripts\activate
+MACOS: venv/bin/activate
+
+
+---install flask---
+WINDOWS: pip install flask
+
+---run server---
+WINDOWS: py/python server.py
