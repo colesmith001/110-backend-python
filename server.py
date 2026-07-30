@@ -33,19 +33,63 @@ def get_course_info():
   return course_information
 
 
+
+
+
+
+
 @app.route("/api/coupons", methods=["GET"])
 def get_coupons():
   return jsonify(coupons)
 
 coupons = [
-  {"_id": 1, "code": "GOGO10", "discount": 10},
-  {"_id": 2, "code": "SPECIAL25", "discount": 25},
-  {"_id": 3, "code": "FAVORITE50", "discount": 50}
+  {"_id": "1", "code": "GOGO10", "discount": 10},
+  {"_id": "2", "code": "SPECIAL25", "discount": 25},
+  {"_id": "3", "code": "FAVORITE50", "discount": 50}
 ]
+
 @app.route("/api/coupons/count", methods=["GET"])
 def count_coupons():
   count_coupons = len(coupons)
   return jsonify(count_coupons)
+
+@app.route("/api/coupons/<string:coupon_id>", methods=["GET"])
+def coupon_info(coupon_id):
+  print(f"coupon id = {coupon_id}")
+  for coupon in coupons:
+    print(coupon)
+    if str(coupon.get("_id")) == coupon_id:
+      return jsonify({
+        "success": True,
+        "message": "coupon retrieved",
+        "data": coupon
+      }), 200
+
+  return jsonify({
+    "success": False,
+    "message": "coupon not found"
+  }), 404
+
+@app.route("/api/coupons", methods=["POST"])
+def create_coupon():
+  new_coupon = request.get_json()
+  new_coupon["_id"] = str(uuid.uuid4())
+  coupons.append(new_coupon)
+  print(new_coupon)
+
+  return jsonify({
+    "success": True,
+    "message": "Coupon created successfully",
+    "data": new_coupon
+  }), 201
+
+
+
+
+
+
+
+
 
 @app.route ("/user", methods=["GET"])
 def user_info():
